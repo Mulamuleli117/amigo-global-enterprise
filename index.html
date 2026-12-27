@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0F1E3A">
+  <meta name="description" content="Discover the latest clothing collections from Amigo Global Enterprise.">
+  <title>Amigo Global Enterprise | Wear Your Confidence</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <a class="brand" href="#" aria-label="Amigo Global Enterprise">
+    <img class="brand-logo" src="assets/Amigo White Script Wordmark.png" alt="Amigo logo" onerror="this.style.display='none'">
+    <span class="brand-subtitle">GLOBAL ENTERPRISE</span>
+  </a>
+  <button class="cart-open" id="cartOpen" type="button" aria-controls="cartPanel">Cart <span id="cartCount">0</span></button>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span class="menu-icon">☰</span><span class="menu-close">×</span></button>
+  <nav id="mainNav">
+    <a href="#home">Home</a>
+    <a href="#collections">Collections</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a class="nav-cta" href="#collections">Shop collection</a>
+
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO - SHOP COLLECTION HERO -->
+<section class="hero-poster" id="home">
+  <img class="hero-poster-img" src="assets/Amigo_Website_Banner.jpg" alt="Amigo streetwear collection" onerror="this.src='assets/hero-fashion.svg'">
+  <div class="hero-poster-overlay"></div>
+  <div class="hero-poster-content">
+    <div class="hero-left">
+      <img class="hero-logo" src="assets/Amigo%20White%20Script%20Wordmark.png" alt="Amigo Global Enterprise logo" onerror="this.style.display='none'">
+      <div class="hero-line"></div>
+      <h2>TURN DREAMS<br>INTO FASHION</h2>
+      <p class="hero-faith">FAITH &nbsp;|&nbsp; FASHION &nbsp;|&nbsp; FAMILY &nbsp;|&nbsp; IMPACT</p>
+      <div class="hero-btns">
+        <a class="btn btn-light" href="#collections">Shop Collection <span>↗</span></a>
+        <a class="btn btn-outline-light" id="heroWhatsApp" href="#">WhatsApp Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUALITY STRIP - ONLY THE 4 ITEMS, LEFT TO RIGHT -->
+<div class="quality-box">
+  <ul>
+    <li><span class="q-icon">♛</span> PREMIUM QUALITY</li>
+    <li><span class="q-icon">✓</span> COMFORT FIT</li>
+    <li><span class="q-icon">⊕</span> MODERN DESIGNS</li>
+    <li><span class="q-icon">♡</span> KINGDOM MINDED</li>
+  </ul>
+</div>
+
+<!-- CATEGORIES -->
+<section class="poster-cats">
+  <a href="#collections" class="poster-cat" data-goto="T-Shirts & Golfers"><strong>T-SHIRTS & GOLFERS</strong><span>Classic. Comfortable. Everyday.</span><b>From R390 →</b></a>
+  <a href="#collections" class="poster-cat" data-goto="Hoodies & Sweaters"><strong>HOODIES & SWEATERS</strong><span>Warmth. Comfort. Versatility.</span><b>From R500 →</b></a>
+  <a href="#collections" class="poster-cat" data-goto="Sweatpants & Shorts"><strong>SWEATPANTS & SHORTS</strong><span>Move Freely. Live Fully.</span><b>From R400 →</b></a>
+  <a href="#collections" class="poster-cat" data-goto="Caps & Headwear"><strong>CAPS & HEADWEAR</strong><span>Top it off.</span><b>From R220 →</b></a>
+  <a href="#collections" class="poster-cat" data-goto="Socks"><strong>SOCKS</strong><span>Small detail. Big difference.</span><b>From R190 →</b></a>
+  <a href="#collections" class="poster-cat" data-goto="Tracksuits & Sets"><strong>TRACKSUITS & SETS</strong><span>Complete the look.</span><b>From R820 →</b></a>
+</section>
+
+<!-- NEW COLLECTIONS -->
+<section class="section new-collections" id="new-collections" hidden>
+  <div class="section-heading"><div><p class="eyebrow">THE LATEST FROM AMIGO</p><h2>New Collections</h2></div></div>
+  <div class="collection-gallery-grid" id="newCollectionGallery"></div>
+</section>
+
+<!-- COLLECTION -->
+<section class="section collection-section" id="collections">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">THE AMIGO EDIT</p>
+      <h2>Find your next<br><em>favourite.</em></h2>
+    </div>
+    <p>Explore the collection and order directly through WhatsApp. Our team will help you confirm sizes, availability and delivery.</p>
+  </div>
+  <div class="shop-tools">
+    <div class="filters" id="filters">
+      <button class="filter active" data-category="All">All pieces</button>
+    </div>
+    <label class="search"><span>⌕</span>
+      <input id="searchInput" type="search" placeholder="Search collection..." aria-label="Search products">
+    </label>
+  </div>
+  <div class="product-grid" id="productGrid">
+    <div class="empty-state">Loading collection…</div>
+  </div>
+  <p class="catalogue-note">Product availability and sizes are confirmed with our team on WhatsApp.</p>
+</section>
+
+<!-- ABOUT -->
+<section class="statement" id="about">
+  <p class="eyebrow">MORE THAN WHAT YOU WEAR</p>
+  <h2>Make every day<br><em>your own.</em></h2>
+  <p>Amigo Global Enterprise is about expressing your individuality with confidence. Find a look that feels like you.</p>
+  <div class="statement-cols">
+    <div><strong>Faith</strong><span>Wear your purpose</span></div>
+    <div><strong>Fashion</strong><span>Look sharp daily</span></div>
+    <div><strong>Family</strong><span>For everyone</span></div>
+    <div><strong>Impact</strong><span>Leave a mark</span></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-strip" id="contact">
+  <div>
+    <p class="eyebrow">LET'S CONNECT</p>
+    <h2>Need a little help<br>choosing?</h2>
+    <p class="contact-sub">Chat with us — we confirm size, colour & delivery on WhatsApp.</p>
+  </div>
+  <a class="btn btn-light" id="contactLink" href="#">Chat with us on WhatsApp ↗</a>
+</section>
+
+</main>
+<dialog class="collection-photo-dialog" id="collectionPhotoDialog">
+  <form method="dialog"><button class="collection-photo-close" aria-label="Close photo">×</button></form>
+  <img id="collectionPhotoImage" alt="">
+  <div><h2 id="collectionPhotoTitle"></h2><p id="collectionPhotoCaption"></p></div>
+</dialog>
+
+<!-- FOOTER -->
+<footer>
+  <a class="brand brand-footer" href="#" aria-label="Amigo Global Enterprise">
+    <img class="brand-logo" src="assets/Amigo White Script Wordmark.png" alt="Amigo logo" onerror="this.style.display='none'">
+    <span class="brand-subtitle">GLOBAL ENTERPRISE</span>
+  </a>
+  <p>©<span id="year"></span> Amigo Global Enterprise. All rights reserved.</p>
+  <a href="admin.html" class="admin-link">Admin</a>
+</footer>
+
+<!-- CART -->
+<div class="cart-backdrop" id="cartBackdrop"></div>
+<aside class="cart-panel" id="cartPanel" role="dialog" aria-label="Shopping cart" aria-hidden="true">
+  <div class="cart-head">
+    <h2>Your cart</h2>
+    <button id="cartClose" aria-label="Close cart">×</button>
+  </div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Order total</span><strong id="cartTotal">R0</strong></div>
+    <p>Send your full order to Amigo on WhatsApp. The team will confirm availability and share payment instructions.</p>
+    <button class="checkout-wa" id="checkoutWhatsApp">Order &amp; pay via WhatsApp</button>
+    <small>No online checkout or card payments.</small>
+  </div>
+</aside>
+
+<div class="product-view-backdrop" id="productViewBackdrop"></div>
+<section class="product-viewer" id="productViewer" role="dialog" aria-modal="true" aria-label="Product details" aria-hidden="true">
+<button class="viewer-close" id="viewerClose" aria-label="Close product details">×</button>
+<div class="viewer-gallery"><img id="viewerMainImage" src="" alt="Selected product"><div class="viewer-thumbs" id="viewerThumbs"></div></div>
+<div class="viewer-details"><p class="eyebrow">AMIGO COLLECTION</p><h2 id="viewerName"></h2><strong class="viewer-price" id="viewerPrice"></strong><p id="viewerDescription"></p>
+<label>Colour<select id="viewerColour"></select></label><label>Size<select id="viewerSize"></select></label><label>Quantity<input id="viewerQty" type="number" min="1" max="20" value="1"></label><button class="order-btn" id="viewerAdd">Add to cart</button></div></section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="store.js"></script>
+</body>
+</html>
+
+

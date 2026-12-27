@@ -1,0 +1,53 @@
+AMIGO GLOBAL ENTERPRISE — AUTOMATIC CLOUD MEDIA + DATABASE SETUP
+
+How it works:
+- Product names, categories, descriptions, sizes, prices, discounts and Cloudinary image URLs are saved in Supabase.
+- Product front images, back images and homepage hero images are uploaded to Cloudinary automatically when you save in the admin dashboard.
+- Editing a product without selecting a replacement image keeps its existing Cloudinary image URL.
+- When a new image is selected while editing, the new image is uploaded and its URL replaces the old URL in Supabase.
+
+ONE-TIME CLOUDINARY SETUP
+1. Sign in to Cloudinary and open the Console Dashboard.
+2. Copy your Cloud Name.
+3. Open Settings → Upload → Upload presets.
+4. Create an upload preset and set Signing Mode to Unsigned.
+5. (Recommended) Set the folder to amigo/products, or leave the folder setting as-is; the site sends the amigo/products folder.
+6. Copy the exact Upload Preset name.
+7. Open Amigo_Global_Enterprise_Rebuilt/config.js and replace:
+   CLOUDINARY_CLOUD_NAME: "YOUR_CLOUD_NAME"
+   CLOUDINARY_UPLOAD_PRESET: "YOUR_UNSIGNED_UPLOAD_PRESET"
+   with your real Cloudinary values.
+
+SUPABASE
+- Keep the existing SUPABASE_URL and SUPABASE_ANON_KEY in config.js.
+- Run the supplied schema.sql in the Supabase SQL Editor if you have not already run the latest schema.
+- The products table must include image_url, back_image_url and discount_percent columns.
+- The product_categories table is used for shared categories.
+
+IMPORTANT SECURITY NOTES
+- Only use an unsigned Cloudinary upload preset in browser-side config.js.
+- Never put a Cloudinary API secret or Supabase service-role key in config.js.
+- Configure upload restrictions in Cloudinary (allowed formats, file size, and folder).
+- The admin dashboard requires an authenticated Supabase admin for database changes. The public anon key is not a secret; RLS policies must protect write access.
+
+TEST
+1. Deploy the updated website.
+2. Sign in to the admin dashboard.
+3. Add a product with front and/or back images.
+4. Save. Wait for the success message.
+5. Check Cloudinary Media Library → amigo/products for the uploaded files.
+6. Check Supabase → Table Editor → products for the product row and its Cloudinary URLs.
+7. Edit the product without selecting new images; existing images should remain.
+\n\nDASHBOARD DELETE FIX (run once in Supabase SQL Editor)\n-----------------------------------------------------\nThe dashboard now uses a soft-delete flag so products deleted from the dashboard are not re-created by config.js syncing. Run this SQL once:\n\nalter table public.products\nadd column if not exists is_deleted boolean not null default false;\n\nAfter running the SQL, upload the updated website files. Existing products remain unchanged. Deleted products are hidden from the public store and dashboard, while their rows remain in Supabase to prevent automatic re-insertion.\n\nPRICE DISPLAY\n-------------\nPrices now display with exactly two decimal places, for example R492.56.\n
+
+PRODUCT DELETION BEHAVIOUR
+- The admin Delete action now physically deletes the product row from the Supabase `products` table instead of setting `is_deleted`.
+- When Supabase is connected, the storefront and admin treat Supabase as the source of truth and do not automatically recreate deleted products from config.js.
+- Product photos are uploaded to Cloudinary (`amigo/products`), not Supabase Storage. Deleting a Supabase row does not delete Cloudinary image files. Cloudinary deletion requires a secure server-side endpoint using the Cloudinary API secret; never put that secret in config.js/browser code.
+- Supabase may block deletes if Row Level Security (RLS) does not permit DELETE for the signed-in admin. If so, add a suitable authenticated-admin DELETE policy for `public.products`.
+
+
+
+PER-COLOUR PRODUCT PHOTOS (SHEIN-STYLE)
+--------------------------------------
+Run color_variants_migration.sql once in the Supabase SQL Editor. The admin product editor then lets you enter available colours and upload a separate front photo for each colour. Those images are uploaded to Cloudinary and their URLs are stored in the product's color_images JSONB field in Supabase. On the storefront, changing the colour immediately changes the main product photo when a photo exists for that colour. If no colour-specific photo was uploaded, the main product photo remains visible. Existing products without colour photos continue to work.

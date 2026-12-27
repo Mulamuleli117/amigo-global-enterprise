@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eeeadd"><title>Amigo Admin | Global Enterprise</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body amigo-admin">
+<section class="login-panel amigo-login" id="loginPanel">
+  <div class="admin-logo-lockup"><img src="assets/Amigo White Script Wordmark.png" alt="Amigo"><span>GLOBAL ENTERPRISE</span></div>
+  <p class="eyebrow">AMIGO STORE MANAGEMENT</p><h1>Welcome <em>back.</em></h1>
+  <p class="muted">Sign in to manage your Amigo website.</p>
+  <form id="loginForm">
+    <label>Email address<input id="email" type="email" autocomplete="username" required placeholder="admin@example.com"></label>
+    <label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Your password"></label>
+    <button class="btn btn-dark full" type="submit">Sign in to dashboard</button><p class="form-message" id="loginMessage"></p>
+  </form>
+</section>
+
+<div class="amigo-admin-shell hidden" id="dashboard">
+  <aside class="admin-sidebar">
+    <a class="admin-brand" href="index.html"><span class="admin-logo-lockup"><img src="assets/Amigo White Script Wordmark.png" alt="Amigo"><small>GLOBAL ENTERPRISE</small></span></a>
+    <nav class="admin-nav" aria-label="Admin navigation">
+      <button class="active" data-page="overview"><span>▦</span> Overview</button>
+      <button data-page="products"><span>◇</span> Products</button>
+      <button data-page="categories"><span>▤</span> Categories</button>
+      <button data-page="gallery"><span>▧</span> New collections</button>
+      <button data-page="website"><span>✎</span> Website content</button>
+      <button data-page="orders"><span>▣</span> Orders & enquiries</button>
+      <button data-page="settings"><span>⚙</span> Store settings</button>
+    </nav>
+    <div class="sidebar-bottom"><a href="index.html">↗ View live website</a><button id="logoutBtn">↪ Sign out</button></div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-toolbar">
+      <div><p class="eyebrow">AMIGO GLOBAL ENTERPRISE</p><h1 id="pageTitle">Overview</h1></div>
+      <div class="admin-toolbar-right"><span class="admin-connection"><i></i><span id="connectionLabel">Store dashboard</span></span><a href="index.html" target="_blank" class="admin-view-link">View website ↗</a></div>
+    </header>
+
+    <section class="admin-page active" data-panel="overview">
+      <div class="admin-welcome"><div><p class="eyebrow">YOUR STORE AT A GLANCE</p><h2>Welcome back to Amigo.</h2><p id="signedInAs">Manage your products, collections and website.</p></div><div class="admin-clock">AMIGO / ADMIN</div></div>
+      <div class="overview-stats">
+        <article><span>Total products</span><strong id="productCount">0</strong><small>All product designs</small></article>
+        <article><span>Categories</span><strong id="categoryCount">18</strong><small>Product collections</small></article>
+        <article><span>Discounted items</span><strong id="discountCount">0</strong><small>Currently on promotion</small></article>
+        <article><span>Store status</span><strong class="store-live">● Ready</strong><small>Website management</small></article>
+      </div>
+      <div class="overview-grid">
+        <article class="admin-card"><div class="admin-card-head"><div><p class="eyebrow">CATALOGUE</p><h3>Manage your collection</h3></div><button class="admin-text-btn" data-go="products">Open products →</button></div><p>Add new designs, change prices, upload front and back photos, and set discounts.</p><div class="admin-quick-actions"><button data-go="products">＋ Add product</button><button data-go="categories">＋ Add category</button></div></article>
+        <article class="admin-card"><div class="admin-card-head"><div><p class="eyebrow">YOUR WEBSITE</p><h3>Keep Amigo up to date</h3></div><button class="admin-text-btn" data-go="website">Edit content →</button></div><p>Update the homepage headline, about section, contact details and WhatsApp number.</p></article>
+      </div>
+      <article class="admin-card"><div class="admin-card-head"><div><p class="eyebrow">RECENT CATALOGUE</p><h3>Latest products</h3></div><button class="admin-text-btn" data-go="products">View all →</button></div><div id="overviewProducts" class="overview-products"><p>Loading catalogue…</p></div></article>
+    </section>
+
+    <section class="admin-page" data-panel="products">
+      <div class="admin-page-intro"><div><p class="eyebrow">CATALOGUE MANAGEMENT</p><h2>Products & designs</h2><p>Add as many designs as you need. Each can have its own price, discount, sizes and photos.</p></div></div>
+      <div class="admin-work-grid">
+        <section class="admin-card admin-product-form"><div class="admin-card-head"><div><p class="eyebrow">PRODUCT DETAILS</p><h3 id="formTitle">Add a product / design</h3></div></div>
+                <form id="productForm" class="product-form">
+        <input type="hidden" id="productId">
+        <label>Product name *<input id="productName" required maxlength="90" placeholder="e.g. Amigo Golfer – Eagle Design"></label>
+        <div class="two-fields">
+          <label>Selling price (ZAR) *<input id="productPrice" type="number" min="0" step="0.01" required placeholder="499"></label>
+          <label>Category *<input id="productCategory" required maxlength="40" placeholder="T-Shirts & Golfers" list="categoryList"></label>
+          <datalist id="categoryList">
+            <option value="T-Shirts & Golfers"></option>
+            <option value="Hoodies & Sweaters"></option>
+            <option value="Sweatpants & Shorts"></option>
+            <option value="Caps & Headwear"></option>
+            <option value="Socks"></option>
+            <option value="Tracksuits & Sets"></option>
+          </datalist>
+          <div class="category-manager">
+            <label>New category<input id="newCategoryName" maxlength="40" placeholder="e.g. Jackets"></label>
+            <button class="btn btn-outline" type="button" id="addCategoryBtn">Add category</button>
+            <small id="categoryMessage" class="muted">Create categories here, then select them above.</small>
+          </div>
+        </div>
+        <div class="two-fields">
+          <label>Sizes available<input id="productSizes" placeholder="S, M, L, XL"></label>
+          <label>Discount (%)<input id="productDiscount" type="number" min="0" max="100" step="1" value="0" placeholder="e.g. 50"><small>Enter 0 for no discount. Maximum 100%.</small></label>
+        </div>
+        <label>Description<textarea id="productDescription" rows="3" maxlength="500" placeholder="Tell customers about this piece..."></textarea></label>
+        <label>Available colours (comma separated)<input id="productColors" value="Black, White, Navy, Red" placeholder="Black, White, Navy, Red"><small>Edit this list to match the available colours. A photo upload appears for each colour below.</small></label>
+        <section class="color-variant-editor">
+          <h4>Photos for each colour</h4>
+          <p class="muted">Upload front and back photos for each colour. The storefront shows the photos for the colour selected.</p>
+          <div id="colorVariantRows"></div>
+        </section>
+        <div class="two-fields">
+          <label>Front view photo<input id="productImage" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <label>Back view photo<input id="productBackImage" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        </div>
+        <div class="two-fields">
+          <div><small>Front view preview</small><div class="image-preview" id="imagePreview"><span>Front image preview</span></div></div>
+          <div><small>Back view preview</small><div class="image-preview" id="backImagePreview"><span>Back image preview</span></div></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-dark" type="submit" id="saveProductBtn">Save product</button>
+          <button class="btn btn-outline hidden" type="button" id="cancelEditBtn">Cancel edit</button>
+        </div>
+        <p class="form-message" id="productMessage"></p>
+      </form>
+        </section>
+        <section class="admin-card admin-inventory"><div class="admin-card-head"><div><p class="eyebrow">YOUR CATALOGUE</p><h3>Product inventory</h3></div></div>
+          <div id="inventoryList" class="inventory-list"><p class="muted">Loading products…</p></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="admin-page" data-panel="categories">
+      <div class="admin-page-intro"><div><p class="eyebrow">COLLECTION ORGANISATION</p><h2>Categories</h2><p>Create new product sectors and assign products to them from the product editor.</p></div></div>
+      <article class="admin-card">
+        <div class="admin-card-head"><div><p class="eyebrow">CATEGORY MANAGER</p><h3>Add a category</h3></div></div>
+        <div class="category-manager category-manager-page"><label>Category name<input id="newCategoryNamePage" maxlength="60" placeholder="e.g. Jackets & Coats"></label><button class="btn btn-dark" id="addCategoryPage" type="button">＋ Add category</button></div>
+        <p class="form-message" id="categoryPageMessage"></p>
+        <div id="categoryCards" class="category-cards"></div>
+      </article>
+    </section>
+
+    <section class="admin-page" data-panel="gallery">
+      <div class="admin-page-intro"><div><p class="eyebrow">CONTENT MANAGEMENT</p><h2>New Collections</h2><p>Upload collection photos for the homepage, add captions and arrange their order.</p></div></div>
+      <article class="admin-card content-form">
+        <label>Add photos (JPG, PNG or WebP, up to 5 MB each)<input id="galleryFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+        <div id="galleryItems" class="gallery-edit-list"></div>
+        <button class="btn btn-dark" id="saveGallery" type="button">Save gallery</button>
+        <p class="form-message" id="galleryMessage" role="status"></p>
+      </article>
+    </section>
+
+    <section class="admin-page" data-panel="website">
+      <div class="admin-page-intro"><div><p class="eyebrow">CONTENT MANAGEMENT</p><h2>Website content</h2><p>Update the words and contact details customers see on the Amigo website.</p></div></div>
+      <form id="contentForm" class="admin-card content-form">
+        <div class="admin-card-head"><div><p class="eyebrow">HOMEPAGE</p><h3>Hero section</h3></div></div>
+        <label>Main headline<input id="siteHeroTitle" maxlength="100" value="TURN DREAMS INTO FASHION"></label>
+        <label>Hero tagline<input id="siteHeroTagline" maxlength="160" value="FAITH | FASHION | FAMILY | IMPACT"></label>
+        <label>Homepage hero image<input id="siteHeroImage" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <div class="image-preview" id="heroImagePreview"><span>Current hero image</span></div>
+        <label>Shop button text<input id="siteShopLabel" maxlength="40" value="Shop Collection"></label>
+        <label>About heading<input id="siteAboutTitle" maxlength="100" value="Make every day your own."></label>
+        <label>About description<textarea id="siteAboutText" rows="3" maxlength="500">Amigo Global Enterprise is about expressing your individuality with confidence. Find a look that feels like you.</textarea></label>
+        <div class="admin-card-head"><div><p class="eyebrow">CONTACT DETAILS</p><h3>WhatsApp & contact</h3></div></div>
+        <label>WhatsApp number (international format)<input id="siteWhatsapp" placeholder="27XXXXXXXXX"></label>
+        <label>Contact message<textarea id="siteContactText" rows="2" maxlength="300" placeholder="Chat with us — we confirm size, colour & delivery on WhatsApp."></textarea></label>
+        <button class="btn btn-dark" type="submit">Save website content</button><p class="form-message" id="contentMessage"></p>
+      </form>
+    </section>
+
+    <section class="admin-page" data-panel="orders">
+      <div class="admin-page-intro"><div><p class="eyebrow">CUSTOMER ACTIVITY</p><h2>Orders & enquiries</h2><p>How customers currently contact Amigo.</p></div></div>
+      <article class="admin-card"><h3>WhatsApp ordering is enabled</h3><p>Your current website sends cart orders to WhatsApp for confirmation. It does not yet create a saved online order record, so orders and payment statuses cannot be listed here automatically.</p><p>To track orders inside this dashboard, the website would need a connected order-submission and order-management workflow.</p><a class="admin-text-btn" href="https://wa.me/" target="_blank">Open WhatsApp Web ↗</a></article>
+    </section>
+
+    <section class="admin-page" data-panel="settings">
+      <div class="admin-page-intro"><div><p class="eyebrow">STORE CONFIGURATION</p><h2>Store settings</h2><p>Quick links and status for the Amigo store.</p></div></div>
+      <div class="overview-grid"><article class="admin-card"><h3>Live website</h3><p>Preview the customer-facing Amigo store.</p><a class="admin-text-btn" href="index.html" target="_blank">Open website ↗</a></article><article class="admin-card"><h3>Admin account</h3><p id="adminAccountStatus">Administrator session</p><button class="btn btn-outline" id="settingsLogout">Sign out</button></article></div>
+      <article class="admin-card"><h3>Important</h3><p>Products, categories and website content are shared across devices only when Supabase is connected and the required database tables and storage policies are configured.</p></article>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="admin.js"></script>
+</body></html>
+
