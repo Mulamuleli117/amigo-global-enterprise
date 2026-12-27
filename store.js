@@ -107,7 +107,7 @@
       ${grouped[cat].map(p => {
         const sizes = String(p.sizes || 'S, M, L, XL').split(',').map(s => s.trim()).filter(Boolean);
         return `<article class="product-card">
-          <div class="product-image"><img src="${esc(p.image_url || 'assets/product-tee.svg')}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='assets/product-tee.svg'"><span class="product-tag">${esc(p.category || 'Collection')}</span></div>
+          <div class="product-image ${p.image_url ? 'photo-loading' : 'photo-failed'}" data-photo><img ${p.image_url ? 'src="' + esc(p.image_url) + '"' : ''} alt="${esc(p.name)}" loading="lazy" decoding="async"><div class="photo-status" role="status"><span class="photo-spinner" aria-hidden="true"></span><span class="photo-label">${p.image_url ? 'Loading photo…' : 'Photo unavailable'}</span><button type="button" class="photo-retry" hidden>Retry</button></div><span class="product-tag">${esc(p.category || 'Collection')}</span></div>
           ${colourDotsHTML()}
           <div class="product-info"><div><h3>${esc(p.name)}</h3><p>${esc(p.description || '')}</p></div><div class="product-pricing">${priceHTML(p)}</div></div>
           <button class="order-btn view-product" data-id="${esc(p.id)}">View product</button>
@@ -115,6 +115,37 @@
       }).join('')}
     `).join('');
   }
+
+  function updatePhotoState(img, loaded) {
+    const box = img.closest("[data-photo]");
+    if (!box) return;
+    box.classList.remove("photo-loading", "photo-failed", "photo-loaded");
+    box.classList.add(loaded ? "photo-loaded" : "photo-failed");
+    box.querySelector(".photo-label").textContent = loaded ? "" : "Photo could not load";
+    box.querySelector(".photo-retry").hidden = loaded;
+  }
+  function retryPhoto(box) {
+    const img = box.querySelector("img");
+    if (!img || !img.getAttribute("src")) return;
+    const src = img.getAttribute("src");
+    box.classList.remove("photo-failed", "photo-loaded");
+    box.classList.add("photo-loading");
+    box.querySelector(".photo-label").textContent = "Loading photo…";
+    box.querySelector(".photo-retry").hidden = true;
+    img.removeAttribute("src");
+    img.src = src;
+  }
+  document.addEventListener("load", e => {
+    if (e.target instanceof HTMLImageElement) updatePhotoState(e.target, true);
+  }, true);
+  document.addEventListener("error", e => {
+    if (e.target instanceof HTMLImageElement) updatePhotoState(e.target, false);
+  }, true);
+  document.addEventListener("click", e => {
+    const button = e.target.closest(".photo-retry");
+    if (button) retryPhoto(button.closest("[data-photo]"));
+  });
+  window.addEventListener("online", () => document.querySelectorAll("[data-photo].photo-failed").forEach(retryPhoto));
 
   function renderCart() {
     if (!$('cartCount')) return;
@@ -135,11 +166,11 @@
   let activeProduct=null;
   function colourImage(p, colour) {
     const entry = p.color_images && p.color_images[colour];
-    return (typeof entry === "string" ? entry : entry?.front) || p.image_url || "assets/product-tee.svg";
+    return (typeof entry === "string" ? entry : entry?.front) || p.image_url || "";
   }
   function productViews(p, colour) {
     const entry = p.color_images && p.color_images[colour];
-    const front = (typeof entry === "string" ? entry : entry?.front) || p.image_url || "assets/product-tee.svg";
+    const front = (typeof entry === "string" ? entry : entry?.front) || p.image_url || "";
     return [
       { src: front, label: `${colour} Front View` },
       ...(entry && typeof entry === "object" && entry.back ? [{ src: entry.back, label: `${colour} Back View` }] : []),
@@ -150,7 +181,9 @@
   function renderViewerImages(colour) {
     if (!activeProduct) return;
     const views = productViews(activeProduct, colour);
-    $('viewerMainImage').src = views[0].src;
+    const main = $('viewerMainImage');
+    if (views[0]?.src) { main.src = views[0].src; main.hidden = false; }
+    else { main.removeAttribute("src"); main.hidden = true; }
     $('viewerThumbs').innerHTML = views.map(view=>`<button type="button" class="viewer-thumb" data-image="${esc(view.src)}" aria-label="${esc(view.label)}"><img src="${esc(view.src)}" alt=""><span>${esc(view.label)}</span></button>`).join('');
   }
   function openProduct(p){
